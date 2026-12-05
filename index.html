@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIKE LIFE - Site Vitrine & Admin (Turso DB)</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #f97316;
+            --primary-hover: #ea580c;
+            --secondary: #38bdf8;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--card-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border-left: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 15px;
+            background: none;
+            border: 1px solid var(--text-muted);
+            color: var(--text-light);
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .back-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Bokotra sary lakile kely eo ambony ankavanana */
+        .key-btn {
+            position: absolute;
+            right: 15px;
+            background: rgba(249, 115, 22, 0.15);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .key-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.08);
+        }
+
+        main {
+            flex: 1;
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .page {
+            display: none;
+            flex-direction: column;
+            gap: 18px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(249, 115, 22, 0.2);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-category {
+            background-color: #273549;
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+        }
+
+        .btn-category:hover {
+            border-color: var(--primary);
+            background-color: #334155;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .media-card {
+            background-color: var(--bg-dark);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            margin-bottom: 10px;
+        }
+
+        .media-card video, .media-card img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .media-info {
+            padding: 12px;
+        }
+
+        .media-title {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .media-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .admin-badge {
+            background-color: var(--secondary);
+            color: #0f172a;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-dark);
+        }
+
+        /* Efajoro fitakiana tenimiafina (Modal Admin) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--primary);
+            border-radius: 14px;
+            padding: 25px 20px;
+            width: 100%;
+            max-width: 360px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <button id="backBtn" class="back-btn" style="display: none;" onclick="goBack()">← Retour</button>
+        <h1>🚲 BIKE LIFE</h1>
+        <!-- Sary lakile kely eo ambony ankavanana -->
+        <button class="key-btn" title="Accès Admin" onclick="openAdminModal()">🔑</button>
+    </header>
+
+    <main>
+        <!-- PEJY 1: SITE VITRINE (Pejy fandraisana voalohany) -->
+        <div id="page-vitrine" class="page active">
+            <h2 style="font-size: 1.2rem; color: var(--secondary); text-align: center; letter-spacing: 1px;">SITE VITRINE</h2>
+
+            <button class="btn btn-category" onclick="openCategory('FREESTYLE')">
+                <span>FREESTYLE</span> <span>➔</span>
+            </button>
+            <button class="btn btn-category" onclick="openCategory('DOWNHILL')">
+                <span>DOWNHILL</span> <span>➔</span>
+            </button>
+            <button class="btn btn-category" onclick="openCategory('XCT')">
+                <span>XCT</span> <span>➔</span>
+            </button>
+            <button class="btn btn-category" onclick="openCategory('VELO ROUTE')">
+                <span>VELO ROUTE</span> <span>➔</span>
+            </button>
+            <button class="btn" style="margin-top: 10px;" onclick="openEvents()">
+                📅 ÉVÉNEMENTS
+            </button>
+        </div>
+
+        <!-- PEJY 2: SITE VITRINE - Fampisehoana Video -->
+        <div id="page-category-view" class="page">
+            <h2 id="category-view-title" style="color: var(--primary); text-align: center;">XCT</h2>
+            <div id="videos-container">
+                <p style="text-align:center; color: var(--text-muted);">Maka angona avy ao amin'ny Turso DB...</p>
+            </div>
+        </div>
+
+        <!-- PEJY 3: SITE VITRINE - Fampisehoana Événements -->
+        <div id="page-events-view" class="page">
+            <h2 style="color: var(--primary); text-align: center;">📅 ÉVÉNEMENTS</h2>
+            <div id="events-container">
+                <p style="text-align:center; color: var(--text-muted);">Maka angona avy ao amin'ny Turso DB...</p>
+            </div>
+        </div>
+
+        <!-- PEJY 4: ADMIN DASHBOARD -->
+        <div id="page-admin" class="page">
+            <div style="text-align: center;">
+                <span class="admin-badge">ESPACE ADMINISTRATEUR</span>
+                <h2>ADMIN</h2>
+            </div>
+
+            <p style="font-size: 0.9rem; color: var(--text-muted); text-align: center;">Safidio ny sokajy hanampiana vidéo:</p>
+            
+            <button class="btn btn-category" onclick="openAdminUpload('FREESTYLE')">
+                <span>FREESTYLE</span> <span>+ Vidéo</span>
+            </button>
+            <button class="btn btn-category" onclick="openAdminUpload('DOWNHILL')">
+                <span>DOWNHILL</span> <span>+ Vidéo</span>
+            </button>
+            <button class="btn btn-category" onclick="openAdminUpload('XCT')">
+                <span>XCT</span> <span>+ Vidéo</span>
+            </button>
+            <button class="btn btn-category" onclick="openAdminUpload('VELO ROUTE')">
+                <span>VELO ROUTE</span> <span>+ Vidéo</span>
+            </button>
+
+            <hr style="border-color: var(--border-color); margin: 5px 0;">
+
+            <button class="btn" onclick="showPage('page-admin-event')">
+                + ÉVÉNEMENT (Photo & Description)
+            </button>
+
+            <button class="btn btn-outline" style="margin-top: 10px;" onclick="showPage('page-vitrine')">
+                Hiverina ao amin'ny Site Vitrine
+            </button>
+        </div>
+
+        <!-- PEJY 5: ADMIN - Importer Vidéo -->
+        <div id="page-admin-video" class="page">
+            <div style="text-align: center;">
+                <span class="admin-badge">ADMIN</span>
+                <h2 id="admin-video-title" style="color: var(--primary);">FREESTYLE</h2>
+            </div>
+
+            <div class="input-group">
+                <label>Lohatenin'ny Vidéo</label>
+                <input type="text" id="video-title-input" placeholder="Ohatra: Vid 1 - Descente">
+            </div>
+
+            <div class="input-group">
+                <label>URL an'ny Vidéo (Rohy mivantana)</label>
+                <input type="text" id="video-url-input" placeholder="https://... (ohatra: link mp4)">
+            </div>
+
+            <button class="btn" onclick="saveVideoToTurso()">OK - TAHIRY AO AMIN'NY TURSO</button>
+        </div>
+
+        <!-- PEJY 6: ADMIN - Importer Photo Événement -->
+        <div id="page-admin-event" class="page">
+            <div style="text-align: center;">
+                <span class="admin-badge">ADMIN</span>
+                <h2 style="color: var(--primary);">ÉVÉNEMENT</h2>
+            </div>
+
+            <div class="input-group">
+                <label for="event-img-input">URL an'ny Sary (Image URL)</label>
+                <input type="text" id="event-img-input" placeholder="https://images.unsplash.com/...">
+            </div>
+
+            <div class="input-group">
+                <label for="event-desc">Description...</label>
+                <textarea id="event-desc" rows="3" placeholder="Soraty eto ny mombamomba ny événement..."></textarea>
+            </div>
+
+            <button class="btn" onclick="saveEventToTurso()">OK - TAHIRY AO AMIN'NY TURSO</button>
+        </div>
+    </main>
+
+    <footer>
+        Réalisé par <strong>GERARD</strong> &copy; 2026
+    </footer>
+</div>
+
+<!-- Efajoro fitakiana Code rehefa kitihina ny Lakile -->
+<div id="admin-modal" class="modal-overlay">
+    <div class="modal-box">
+        <h3 style="text-align: center; color: var(--primary);">🔑 Accès Admin</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center;">Ampidiro ny kaody miafina hidirana :</p>
+        <input type="password" id="admin-code-input" placeholder="Code..." onkeyup="if(event.key === 'Enter') checkAdminCode()">
+        <p id="code-error" style="color: #ef4444; font-size: 0.8rem; text-align: center; display: none;">Diso ny kaody! Andramo indray.</p>
+        <div class="modal-actions">
+            <button class="btn btn-outline" onclick="closeAdminModal()">Hiala</button>
+            <button class="btn" onclick="checkAdminCode()">OK</button>
+        </div>
+    </div>
+</div>
+
+<!-- Fampiasana ny libSQL Client (Turso DB) -->
+<script type="module">
+    import { createClient } from "https://esm.sh/@libsql/client/web";
+
+    const db = createClient({
+        url: "libsql://gerard-tsiarolucky33-a11y.aws-ap-northeast-1.turso.io",
+        authToken: "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJpYXQiOjE3OTY0OTQ2MzAsImlkIjoiMDFhMjQ3NmMtNWEwMS03Yjk2LTk0NmYtYWFkYmQxNWY5YjQyIiwia2lkIjoiajlrNGdRaldLVFllUFNUcGc5c3YyaHJOaDRkekYyZTl6VWRHUUxtbzkwOCIsInJpZCI6IjcxNjM1YmQwLTZhNGQtNDgzOC1hMDlmLWQ3MDc0NmI4OGVkZSJ9.26LKCuHq5NQQhWnMEWhGydGcLzbhE4pKQfW3UF4g3WJQys21Z8Edq80tDpzTLDa04s3C2hZof8K_uiCUbOAbDQ"
+    });
+
+    async function initDB() {
+        try {
+            await db.execute(`
+                CREATE TABLE IF NOT EXISTS videos (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    category TEXT,
+                    title TEXT,
+                    url TEXT
+                );
+            `);
+            await db.execute(`
+                CREATE TABLE IF NOT EXISTS events (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    description TEXT,
+                    img TEXT
+                );
+            `);
+        } catch (err) {
+            console.error("Erreur Turso:", err);
+        }
+    }
+    initDB();
+
+    window.tursoClient = db;
+</script>
+
+<script>
+    let pageHistory = ['page-vitrine'];
+    let currentAdminCategory = '';
+
+    // Fanokafana sy fanamarinana ny kaody Admin
+    function openAdminModal() {
+        document.getElementById('admin-code-input').value = '';
+        document.getElementById('code-error').style.display = 'none';
+        document.getElementById('admin-modal').classList.add('active');
+        setTimeout(() => document.getElementById('admin-code-input').focus(), 100);
+    }
+
+    function closeAdminModal() {
+        document.getElementById('admin-modal').classList.remove('active');
+    }
+
+    function checkAdminCode() {
+        const code = document.getElementById('admin-code-input').value;
+        if (code === 'Gerardstunt') {
+            closeAdminModal();
+            showPage('page-admin');
+        } else {
+            document.getElementById('code-error').style.display = 'block';
+        }
+    }
+
+    function showPage(pageId, addToHistory = true) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+
+        if (addToHistory && pageHistory[pageHistory.length - 1] !== pageId) {
+            pageHistory.push(pageId);
+        }
+
+        const backBtn = document.getElementById('backBtn');
+        backBtn.style.display = (pageHistory.length > 1 && pageId !== 'page-vitrine') ? 'block' : 'none';
+    }
+
+    function goBack() {
+        if (pageHistory.length > 1) {
+            pageHistory.pop();
+            const previousPage = pageHistory[pageHistory.length - 1];
+            showPage(previousPage, false);
+        }
+    }
+
+    // Sokajy Video ao amin'ny Site Vitrine
+    window.openCategory = async function(category) {
+        document.getElementById('category-view-title').innerText = category;
+        const container = document.getElementById('videos-container');
+        container.innerHTML = `<p style="text-align:center; color: var(--text-muted);">Maka angona avy ao amin'ny Turso...</p>`;
+        showPage('page-category-view');
+
+        try {
+            const rs = await window.tursoClient.execute({
+                sql: "SELECT * FROM videos WHERE category = ? ORDER BY id DESC",
+                args: [category]
+            });
+
+            container.innerHTML = '';
+            if (rs.rows.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">Tsy mbola misy vidéo ato amin'ny ${category}.</p>`;
+            } else {
+                rs.rows.forEach(vid => {
+                    container.innerHTML += `
+                        <div class="media-card">
+                            <video controls src="${vid.url}"></video>
+                            <div class="media-info">
+                                <div class="media-title">${vid.title}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+        } catch (err) {
+            container.innerHTML = `<p style="text-align:center; color: #ef4444;">Nisy olana tamin'ny fakana angona: ${err.message}</p>`;
+        }
+    };
+
+    // Événements ao amin'ny Site Vitrine
+    window.openEvents = async function() {
+        const container = document.getElementById('events-container');
+        container.innerHTML = `<p style="text-align:center; color: var(--text-muted);">Maka angona avy ao amin'ny Turso...</p>`;
+        showPage('page-events-view');
+
+        try {
+            const rs = await window.tursoClient.execute("SELECT * FROM events ORDER BY id DESC");
+
+            container.innerHTML = '';
+            if (rs.rows.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">Tsy mbola misy événement.</p>`;
+            } else {
+                rs.rows.forEach(ev => {
+                    container.innerHTML += `
+                        <div class="media-card">
+                            <img src="${ev.img}" alt="Événement Bike Life">
+                            <div class="media-info">
+                                <div class="media-desc">${ev.description}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+        } catch (err) {
+            container.innerHTML = `<p style="text-align:center; color: #ef4444;">Nisy olana: ${err.message}</p>`;
+        }
+    };
+
+    function openAdminUpload(category) {
+        currentAdminCategory = category;
+        document.getElementById('admin-video-title').innerText = category;
+        document.getElementById('video-title-input').value = '';
+        document.getElementById('video-url-input').value = '';
+        showPage('page-admin-video');
+    }
+
+    // Mitahiry Vidéo ao amin'ny Turso
+    window.saveVideoToTurso = async function() {
+        const title = document.getElementById('video-title-input').value;
+        const url = document.getElementById('video-url-input').value;
+
+        if (!title || !url) {
+            alert('Azafady fenoy ny lohateny sy ny URL an\'ny vidéo!');
+            return;
+        }
+
+        try {
+            await window.tursoClient.execute({
+                sql: "INSERT INTO videos (category, title, url) VALUES (?, ?, ?)",
+                args: [currentAdminCategory, title, url]
+            });
+            alert('Tafiditra soa aman-tsara tao amin\'ny Turso DB ny vidéo!');
+            showPage('page-admin');
+        } catch (err) {
+            alert('Tsy tafiditra: ' + err.message);
+        }
+    };
+
+    // Mitahiry Événement ao amin'ny Turso
+    window.saveEventToTurso = async function() {
+        const desc = document.getElementById('event-desc').value;
+        const img = document.getElementById('event-img-input').value;
+
+        if (!desc || !img) {
+            alert('Azafady fenoy ny sary URL sy ny description!');
+            return;
+        }
+
+        try {
+            await window.tursoClient.execute({
+                sql: "INSERT INTO events (description, img) VALUES (?, ?)",
+                args: [desc, img]
+            });
+            alert('Tafiditra soa aman-tsara tao amin\'ny Turso DB ny Événement!');
+            document.getElementById('event-desc').value = '';
+            document.getElementById('event-img-input').value = '';
+            showPage('page-admin');
+        } catch (err) {
+            alert('Tsy tafiditra: ' + err.message);
+        }
+    };
+</script>
+
+</body>
+</html>
