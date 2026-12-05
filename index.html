@@ -3,104 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BIKE LIFE - Site Vitrine & Admin (Turso DB)</title>
+    <title>BIKE LIFE</title>
     <style>
         :root {
-            --bg-dark: #0f172a;
-            --card-bg: #1e293b;
-            --primary: #f97316;
-            --primary-hover: #ea580c;
-            --secondary: #38bdf8;
-            --text-light: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: #334155;
+            --bg-dark: #090d16;
+            --card-bg: #111827;
+            --surface: #1f2937;
+            --primary: #ff5500;
+            --primary-glow: rgba(255, 85, 0, 0.45);
+            --accent: #00d2ff;
+            --text-light: #f9fafb;
+            --text-muted: #9ca3af;
+            --border-color: rgba(255, 255, 255, 0.08);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background-color: var(--bg-dark);
+            background: radial-gradient(circle at top, #1a1025 0%, var(--bg-dark) 100%);
             color: var(--text-light);
             display: flex;
             justify-content: center;
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
         .app-container {
             width: 100%;
-            max-width: 450px;
-            background-color: var(--card-bg);
+            max-width: 460px;
+            background: linear-gradient(180deg, rgba(17, 24, 39, 0.95) 0%, rgba(9, 13, 22, 0.98) 100%);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
             border-left: 1px solid var(--border-color);
             border-right: 1px solid var(--border-color);
             position: relative;
         }
 
+        /* Header stylé */
         header {
-            background: linear-gradient(135deg, #1e293b, #0f172a);
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(12px);
             padding: 20px;
             text-align: center;
-            border-bottom: 2px solid var(--primary);
-            position: relative;
+            border-bottom: 1px solid rgba(255, 85, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 50;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        header h1 {
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             font-size: 1.5rem;
-            letter-spacing: 2px;
-            color: var(--primary);
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #ffffff, #ff5500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             text-transform: uppercase;
+        }
+
+        .brand-logo svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--primary);
+            filter: drop-shadow(0 0 8px var(--primary-glow));
         }
 
         .back-btn {
             position: absolute;
             left: 15px;
-            background: none;
-            border: 1px solid var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
             color: var(--text-light);
-            padding: 5px 10px;
-            border-radius: 6px;
+            padding: 8px 12px;
+            border-radius: 10px;
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
             font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .back-btn:hover {
             border-color: var(--primary);
-            color: var(--primary);
+            background: rgba(255, 85, 0, 0.15);
+            transform: translateX(-3px);
         }
 
-        /* Bokotra sary lakile kely eo ambony ankavanana */
+        /* Lakile kely realiste */
         .key-btn {
             position: absolute;
             right: 15px;
-            background: rgba(249, 115, 22, 0.15);
-            border: 1px solid var(--primary);
+            background: linear-gradient(135deg, rgba(255, 85, 0, 0.2), rgba(255, 85, 0, 0.05));
+            border: 1px solid rgba(255, 85, 0, 0.5);
             color: var(--primary);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
             cursor: pointer;
-            font-size: 1.1rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.2s;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         }
 
         .key-btn:hover {
             background: var(--primary);
             color: white;
-            transform: scale(1.08);
+            transform: rotate(15deg) scale(1.1);
+            box-shadow: 0 0 18px var(--primary-glow);
         }
 
         main {
@@ -108,157 +135,306 @@
             padding: 25px 20px;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 18px;
         }
 
+        /* Animations rehefa mifindra pejy */
         .page {
             display: none;
             flex-direction: column;
-            gap: 18px;
-            animation: fadeIn 0.3s ease-in-out;
+            gap: 16px;
         }
 
         .page.active {
             display: flex;
+            animation: slideUpFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes slideUpFade {
+            0% {
+                opacity: 0;
+                transform: translateY(22px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
+        /* Bokotra manintona sy misy mouvement */
         .btn {
-            background-color: var(--primary);
+            background: linear-gradient(135deg, #ff5500 0%, #ff2a00 100%);
             color: white;
             border: none;
-            padding: 15px;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: bold;
+            padding: 16px 20px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             cursor: pointer;
-            transition: all 0.2s;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(249, 115, 22, 0.2);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px -4px var(--primary-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transform: skewX(-25deg);
+            transition: 0.6s;
+        }
+
+        .btn:hover::after {
+            left: 140%;
         }
 
         .btn:hover {
-            background-color: var(--primary-hover);
-            transform: translateY(-2px);
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 12px 25px -4px rgba(255, 85, 0, 0.65);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
         }
 
         .btn-outline {
-            background-color: transparent;
-            border: 2px solid var(--primary);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1.5px solid rgba(255, 85, 0, 0.6);
             color: var(--primary);
+            box-shadow: none;
         }
 
         .btn-outline:hover {
-            background-color: var(--primary);
-            color: white;
+            background: rgba(255, 85, 0, 0.15);
+            color: #fff;
         }
 
+        /* Karatra sokajy misy mouvement miavaka */
         .btn-category {
-            background-color: #273549;
+            background: linear-gradient(145deg, #1e293b, #111827);
             border: 1px solid var(--border-color);
             color: var(--text-light);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 18px 20px;
+            padding: 20px 22px;
+            border-radius: 16px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+            animation: cardStagger 0.5s ease backwards;
+        }
+
+        .btn-category:nth-child(1) { animation-delay: 0.05s; }
+        .btn-category:nth-child(2) { animation-delay: 0.12s; }
+        .btn-category:nth-child(3) { animation-delay: 0.19s; }
+        .btn-category:nth-child(4) { animation-delay: 0.26s; }
+        .btn-category:nth-child(5) { animation-delay: 0.33s; }
+
+        @keyframes cardStagger {
+            from { opacity: 0; transform: translateX(-18px); }
+            to { opacity: 1; transform: translateX(0); }
         }
 
         .btn-category:hover {
             border-color: var(--primary);
-            background-color: #334155;
+            background: linear-gradient(145deg, #263349, #161f33);
+            transform: translateX(6px);
+            box-shadow: 0 8px 24px rgba(255, 85, 0, 0.2);
+        }
+
+        .cat-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .cat-icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 85, 0, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .btn-category:hover .cat-icon-box {
+            transform: rotate(-8deg) scale(1.1);
+            background: var(--primary);
+            color: #fff;
         }
 
         .input-group {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
         }
 
         label {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
+            font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         input[type="text"],
         input[type="password"],
         textarea {
             width: 100%;
-            padding: 14px;
-            border-radius: 8px;
+            padding: 15px;
+            border-radius: 12px;
             border: 1px solid var(--border-color);
-            background-color: var(--bg-dark);
+            background-color: rgba(9, 13, 22, 0.8);
             color: var(--text-light);
-            font-size: 1rem;
+            font-size: 0.95rem;
+            transition: all 0.25s;
         }
 
         input:focus, textarea:focus {
             outline: none;
             border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 85, 0, 0.2);
         }
 
+        /* Faritra Importer une vidéo / photo */
+        .upload-zone {
+            border: 2px dashed rgba(255, 85, 0, 0.6);
+            border-radius: 16px;
+            padding: 32px 20px;
+            text-align: center;
+            background: radial-gradient(circle, rgba(255, 85, 0, 0.08) 0%, rgba(17, 24, 39, 0.4) 100%);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--primary);
+            background: rgba(255, 85, 0, 0.14);
+            transform: scale(1.01);
+        }
+
+        .upload-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff5500, #ff2a00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 6px 18px var(--primary-glow);
+            animation: pulseFloat 2.5s infinite ease-in-out;
+        }
+
+        @keyframes pulseFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .preview-media {
+            width: 100%;
+            max-height: 200px;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-top: 10px;
+            display: none;
+            border: 1px solid var(--primary);
+        }
+
+        /* Media Cards */
         .media-card {
-            background-color: var(--bg-dark);
-            border-radius: 10px;
+            background: var(--surface);
+            border-radius: 16px;
             overflow: hidden;
             border: 1px solid var(--border-color);
-            margin-bottom: 10px;
+            margin-bottom: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            animation: slideUpFade 0.4s ease forwards;
         }
 
         .media-card video, .media-card img {
             width: 100%;
-            max-height: 220px;
+            max-height: 240px;
             object-fit: cover;
             display: block;
+            background: #000;
         }
 
         .media-info {
-            padding: 12px;
+            padding: 14px 16px;
         }
 
         .media-title {
-            font-weight: bold;
+            font-weight: 700;
+            font-size: 1rem;
             color: var(--primary);
             margin-bottom: 4px;
         }
 
         .media-desc {
             font-size: 0.9rem;
-            color: var(--text-muted);
+            color: #d1d5db;
+            line-height: 1.4;
         }
 
         .admin-badge {
-            background-color: var(--secondary);
-            color: #0f172a;
-            padding: 4px 10px;
+            background: linear-gradient(90deg, #00d2ff, #0080ff);
+            color: #090d16;
+            padding: 5px 14px;
             border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: bold;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1px;
             display: inline-block;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
+        }
+
+        .section-heading {
+            font-size: 1.35rem;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-light);
         }
 
         footer {
             text-align: center;
-            padding: 15px;
+            padding: 16px;
             font-size: 0.8rem;
             color: var(--text-muted);
             border-top: 1px solid var(--border-color);
-            background-color: var(--bg-dark);
+            background-color: rgba(9, 13, 22, 0.9);
+            letter-spacing: 0.5px;
         }
 
-        /* Efajoro fitakiana tenimiafina (Modal Admin) */
+        /* Modal Admin */
         .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.75);
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(6px);
             z-index: 1000;
             align-items: center;
             justify-content: center;
@@ -267,30 +443,51 @@
 
         .modal-overlay.active {
             display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         .modal-box {
-            background-color: var(--card-bg);
-            border: 1px solid var(--primary);
-            border-radius: 14px;
-            padding: 25px 20px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 85, 0, 0.5);
+            border-radius: 18px;
+            padding: 28px 22px;
             width: 100%;
             max-width: 360px;
             display: flex;
             flex-direction: column;
-            gap: 15px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
-            animation: fadeIn 0.2s ease-out;
+            gap: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            animation: slideUpFade 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .modal-actions {
             display: flex;
-            gap: 10px;
+            gap: 12px;
         }
 
         .modal-actions button {
             flex: 1;
-            padding: 12px;
+            padding: 13px;
+        }
+
+        /* Loader spinner */
+        .loader {
+            width: 32px;
+            height: 32px;
+            border: 3px solid rgba(255, 85, 0, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 25px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
     </style>
 </head>
@@ -298,121 +495,173 @@
 
 <div class="app-container">
     <header>
-        <button id="backBtn" class="back-btn" style="display: none;" onclick="goBack()">← Retour</button>
-        <h1>🚲 BIKE LIFE</h1>
-        <!-- Sary lakile kely eo ambony ankavanana -->
-        <button class="key-btn" title="Accès Admin" onclick="openAdminModal()">🔑</button>
+        <button id="backBtn" class="back-btn" style="display: none;" onclick="goBack()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Retour
+        </button>
+
+        <div class="brand-logo">
+            <!-- Kisary Bisikileta SVG Realiste -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5.5" cy="17.5" r="3.5"/>
+                <circle cx="18.5" cy="17.5" r="3.5"/>
+                <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/>
+            </svg>
+            <span>BIKE LIFE</span>
+        </div>
+
+        <!-- Kisary Lakile SVG Realiste -->
+        <button class="key-btn" title="Administration" onclick="openAdminModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+            </svg>
+        </button>
     </header>
 
     <main>
-        <!-- PEJY 1: SITE VITRINE (Pejy fandraisana voalohany) -->
+        <!-- PEJY 1: FANDRAISANA (Tsy misy soratra Site Vitrine intsony) -->
         <div id="page-vitrine" class="page active">
-            <h2 style="font-size: 1.2rem; color: var(--secondary); text-align: center; letter-spacing: 1px;">SITE VITRINE</h2>
-
             <button class="btn btn-category" onclick="openCategory('FREESTYLE')">
-                <span>FREESTYLE</span> <span>➔</span>
+                <div class="cat-left">
+                    <div class="cat-icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <span>FREESTYLE</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
+
             <button class="btn btn-category" onclick="openCategory('DOWNHILL')">
-                <span>DOWNHILL</span> <span>➔</span>
+                <div class="cat-left">
+                    <div class="cat-icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><polyline points="17 7 21 7 21 11"/></svg>
+                    </div>
+                    <span>DOWNHILL</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
+
             <button class="btn btn-category" onclick="openCategory('XCT')">
-                <span>XCT</span> <span>➔</span>
+                <div class="cat-left">
+                    <div class="cat-icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3l4 8 5-5 5 15H2L8 3z"/></svg>
+                    </div>
+                    <span>XCT</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
+
             <button class="btn btn-category" onclick="openCategory('VELO ROUTE')">
-                <span>VELO ROUTE</span> <span>➔</span>
+                <div class="cat-left">
+                    <div class="cat-icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <span>VELO ROUTE</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
-            <button class="btn" style="margin-top: 10px;" onclick="openEvents()">
-                📅 ÉVÉNEMENTS
+
+            <button class="btn" style="margin-top: 8px;" onclick="openEvents()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>ÉVÉNEMENTS</span>
             </button>
         </div>
 
-        <!-- PEJY 2: SITE VITRINE - Fampisehoana Video -->
+        <!-- PEJY 2: FAMPISEHOANA VIDEO ISAN-TSOKAJY -->
         <div id="page-category-view" class="page">
-            <h2 id="category-view-title" style="color: var(--primary); text-align: center;">XCT</h2>
-            <div id="videos-container">
-                <p style="text-align:center; color: var(--text-muted);">Maka angona avy ao amin'ny Turso DB...</p>
-            </div>
+            <h2 id="category-view-title" class="section-heading" style="color: var(--primary);">XCT</h2>
+            <div id="videos-container"></div>
         </div>
 
-        <!-- PEJY 3: SITE VITRINE - Fampisehoana Événements -->
+        <!-- PEJY 3: FAMPISEHOANA ÉVÉNEMENTS -->
         <div id="page-events-view" class="page">
-            <h2 style="color: var(--primary); text-align: center;">📅 ÉVÉNEMENTS</h2>
-            <div id="events-container">
-                <p style="text-align:center; color: var(--text-muted);">Maka angona avy ao amin'ny Turso DB...</p>
-            </div>
+            <h2 class="section-heading" style="color: var(--primary);">ÉVÉNEMENTS</h2>
+            <div id="events-container"></div>
         </div>
 
         <!-- PEJY 4: ADMIN DASHBOARD -->
         <div id="page-admin" class="page">
             <div style="text-align: center;">
-                <span class="admin-badge">ESPACE ADMINISTRATEUR</span>
-                <h2>ADMIN</h2>
+                <span class="admin-badge">PANNEAU DE CONTRÔLE</span>
+                <h2 class="section-heading">ADMINISTRATION</h2>
             </div>
 
-            <p style="font-size: 0.9rem; color: var(--text-muted); text-align: center;">Safidio ny sokajy hanampiana vidéo:</p>
-            
             <button class="btn btn-category" onclick="openAdminUpload('FREESTYLE')">
-                <span>FREESTYLE</span> <span>+ Vidéo</span>
+                <span style="font-weight: 700;">FREESTYLE</span>
+                <span style="color: var(--primary); font-size: 0.85rem; font-weight: 700;">+ AJOUTER VIDÉO</span>
             </button>
             <button class="btn btn-category" onclick="openAdminUpload('DOWNHILL')">
-                <span>DOWNHILL</span> <span>+ Vidéo</span>
+                <span style="font-weight: 700;">DOWNHILL</span>
+                <span style="color: var(--primary); font-size: 0.85rem; font-weight: 700;">+ AJOUTER VIDÉO</span>
             </button>
             <button class="btn btn-category" onclick="openAdminUpload('XCT')">
-                <span>XCT</span> <span>+ Vidéo</span>
+                <span style="font-weight: 700;">XCT</span>
+                <span style="color: var(--primary); font-size: 0.85rem; font-weight: 700;">+ AJOUTER VIDÉO</span>
             </button>
             <button class="btn btn-category" onclick="openAdminUpload('VELO ROUTE')">
-                <span>VELO ROUTE</span> <span>+ Vidéo</span>
+                <span style="font-weight: 700;">VELO ROUTE</span>
+                <span style="color: var(--primary); font-size: 0.85rem; font-weight: 700;">+ AJOUTER VIDÉO</span>
             </button>
 
-            <hr style="border-color: var(--border-color); margin: 5px 0;">
-
-            <button class="btn" onclick="showPage('page-admin-event')">
-                + ÉVÉNEMENT (Photo & Description)
+            <button class="btn" style="margin-top: 6px;" onclick="showPage('page-admin-event')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>AJOUTER UN ÉVÉNEMENT</span>
             </button>
 
-            <button class="btn btn-outline" style="margin-top: 10px;" onclick="showPage('page-vitrine')">
-                Hiverina ao amin'ny Site Vitrine
+            <button class="btn btn-outline" onclick="showPage('page-vitrine')">
+                ACCUEIL
             </button>
         </div>
 
-        <!-- PEJY 5: ADMIN - Importer Vidéo -->
+        <!-- PEJY 5: ADMIN - IMPORTER UNE VIDÉO -->
         <div id="page-admin-video" class="page">
             <div style="text-align: center;">
                 <span class="admin-badge">ADMIN</span>
-                <h2 id="admin-video-title" style="color: var(--primary);">FREESTYLE</h2>
+                <h2 id="admin-video-title" class="section-heading" style="color: var(--primary);">FREESTYLE</h2>
             </div>
 
             <div class="input-group">
                 <label>Lohatenin'ny Vidéo</label>
-                <input type="text" id="video-title-input" placeholder="Ohatra: Vid 1 - Descente">
+                <input type="text" id="video-title-input" placeholder="Ohatra: Session Freestyle 2026">
             </div>
 
-            <div class="input-group">
-                <label>URL an'ny Vidéo (Rohy mivantana)</label>
-                <input type="text" id="video-url-input" placeholder="https://... (ohatra: link mp4)">
+            <!-- Bokotra Importer un vidéo misokatra galerie -->
+            <div class="upload-zone" onclick="document.getElementById('video-file-input').click()">
+                <div class="upload-circle">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <strong style="font-size: 1rem; letter-spacing: 1px; color: var(--text-light);">IMPORTER UN VIDÉO</strong>
+                <span id="video-file-label" style="font-size: 0.8rem; color: var(--text-muted);">Tsindrio eto hisafidianana vidéo ao amin'ny findainao</span>
+                <input type="file" id="video-file-input" accept="video/*" style="display: none;" onchange="handleVideoSelect(event)">
+                <video id="video-preview" class="preview-media" controls></video>
             </div>
 
-            <button class="btn" onclick="saveVideoToTurso()">OK - TAHIRY AO AMIN'NY TURSO</button>
+            <button id="save-vid-btn" class="btn" onclick="saveVideoToTurso()">OK - ENREGISTRER</button>
         </div>
 
-        <!-- PEJY 6: ADMIN - Importer Photo Événement -->
+        <!-- PEJY 6: ADMIN - IMPORTER PHOTO ÉVÉNEMENT -->
         <div id="page-admin-event" class="page">
             <div style="text-align: center;">
                 <span class="admin-badge">ADMIN</span>
-                <h2 style="color: var(--primary);">ÉVÉNEMENT</h2>
+                <h2 class="section-heading" style="color: var(--primary);">ÉVÉNEMENT</h2>
+            </div>
+
+            <div class="upload-zone" onclick="document.getElementById('event-file-input').click()">
+                <div class="upload-circle">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </div>
+                <strong style="font-size: 1rem; letter-spacing: 1px; color: var(--text-light);">IMPORTER UNE PHOTO</strong>
+                <span id="event-file-label" style="font-size: 0.8rem; color: var(--text-muted);">Tsindrio eto hisafidianana sary</span>
+                <input type="file" id="event-file-input" accept="image/*" style="display: none;" onchange="handleImageSelect(event)">
+                <img id="image-preview" class="preview-media" alt="Aperçu">
             </div>
 
             <div class="input-group">
-                <label for="event-img-input">URL an'ny Sary (Image URL)</label>
-                <input type="text" id="event-img-input" placeholder="https://images.unsplash.com/...">
-            </div>
-
-            <div class="input-group">
-                <label for="event-desc">Description...</label>
+                <label for="event-desc">Description</label>
                 <textarea id="event-desc" rows="3" placeholder="Soraty eto ny mombamomba ny événement..."></textarea>
             </div>
 
-            <button class="btn" onclick="saveEventToTurso()">OK - TAHIRY AO AMIN'NY TURSO</button>
+            <button id="save-ev-btn" class="btn" onclick="saveEventToTurso()">OK - ENREGISTRER</button>
         </div>
     </main>
 
@@ -421,13 +670,16 @@
     </footer>
 </div>
 
-<!-- Efajoro fitakiana Code rehefa kitihina ny Lakile -->
+<!-- Modal Admin Code -->
 <div id="admin-modal" class="modal-overlay">
     <div class="modal-box">
-        <h3 style="text-align: center; color: var(--primary);">🔑 Accès Admin</h3>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--primary);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <h3 style="font-size: 1.15rem; letter-spacing: 1px;">ACCÈS ADMIN</h3>
+        </div>
         <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center;">Ampidiro ny kaody miafina hidirana :</p>
         <input type="password" id="admin-code-input" placeholder="Code..." onkeyup="if(event.key === 'Enter') checkAdminCode()">
-        <p id="code-error" style="color: #ef4444; font-size: 0.8rem; text-align: center; display: none;">Diso ny kaody! Andramo indray.</p>
+        <p id="code-error" style="color: #ef4444; font-size: 0.8rem; text-align: center; display: none; font-weight: 600;">Diso ny kaody! Andramo indray.</p>
         <div class="modal-actions">
             <button class="btn btn-outline" onclick="closeAdminModal()">Hiala</button>
             <button class="btn" onclick="checkAdminCode()">OK</button>
@@ -435,7 +687,7 @@
     </div>
 </div>
 
-<!-- Fampiasana ny libSQL Client (Turso DB) -->
+<!-- Turso Database Connection -->
 <script type="module">
     import { createClient } from "https://esm.sh/@libsql/client/web";
 
@@ -473,8 +725,10 @@
 <script>
     let pageHistory = ['page-vitrine'];
     let currentAdminCategory = '';
+    let selectedVideoBase64 = '';
+    let selectedImageBase64 = '';
 
-    // Fanokafana sy fanamarinana ny kaody Admin
+    // Fanokafana Modal Admin
     function openAdminModal() {
         document.getElementById('admin-code-input').value = '';
         document.getElementById('code-error').style.display = 'none';
@@ -505,7 +759,7 @@
         }
 
         const backBtn = document.getElementById('backBtn');
-        backBtn.style.display = (pageHistory.length > 1 && pageId !== 'page-vitrine') ? 'block' : 'none';
+        backBtn.style.display = (pageHistory.length > 1 && pageId !== 'page-vitrine') ? 'flex' : 'none';
     }
 
     function goBack() {
@@ -516,11 +770,63 @@
         }
     }
 
-    // Sokajy Video ao amin'ny Site Vitrine
+    // Rehefa misafidy Vidéo avy ao amin'ny finday
+    function handleVideoSelect(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        // Ferana ho 8MB ny habe mba ho zakan'ny Turso Database tsara
+        if (file.size > 8 * 1024 * 1024) {
+            alert("Mavesatra loatra ilay vidéo (mihoatra ny 8MB). Azafady misafidiana vidéo fohy kokoa.");
+            event.target.value = '';
+            return;
+        }
+
+        document.getElementById('video-file-label').innerText = "Voafidy : " + file.name;
+        const preview = document.getElementById('video-preview');
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = 'block';
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            selectedVideoBase64 = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Rehefa misafidy Sary ho an'ny Événement (atao compression ho maivana)
+    function handleImageSelect(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        document.getElementById('event-file-label').innerText = "Voafidy : " + file.name;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const maxW = 720;
+                const scale = Math.min(1, maxW / img.width);
+                canvas.width = img.width * scale;
+                canvas.height = img.height * scale;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                selectedImageBase64 = canvas.toDataURL('image/jpeg', 0.75);
+
+                const preview = document.getElementById('image-preview');
+                preview.src = selectedImageBase64;
+                preview.style.display = 'block';
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Sokajy Video ao amin'ny Fandraisana
     window.openCategory = async function(category) {
         document.getElementById('category-view-title').innerText = category;
         const container = document.getElementById('videos-container');
-        container.innerHTML = `<p style="text-align:center; color: var(--text-muted);">Maka angona avy ao amin'ny Turso...</p>`;
+        container.innerHTML = `<div class="loader"></div>`;
         showPage('page-category-view');
 
         try {
@@ -531,12 +837,12 @@
 
             container.innerHTML = '';
             if (rs.rows.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">Tsy mbola misy vidéo ato amin'ny ${category}.</p>`;
+                container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 30px;">Tsy mbola misy vidéo ato amin'ny ${category}.</p>`;
             } else {
                 rs.rows.forEach(vid => {
                     container.innerHTML += `
                         <div class="media-card">
-                            <video controls src="${vid.url}"></video>
+                            <video controls playsinline src="${vid.url}"></video>
                             <div class="media-info">
                                 <div class="media-title">${vid.title}</div>
                             </div>
@@ -545,14 +851,14 @@
                 });
             }
         } catch (err) {
-            container.innerHTML = `<p style="text-align:center; color: #ef4444;">Nisy olana tamin'ny fakana angona: ${err.message}</p>`;
+            container.innerHTML = `<p style="text-align:center; color: #ef4444;">Nisy olana tamin'ny fakana angona.</p>`;
         }
     };
 
-    // Événements ao amin'ny Site Vitrine
+    // Événements ao amin'ny Fandraisana
     window.openEvents = async function() {
         const container = document.getElementById('events-container');
-        container.innerHTML = `<p style="text-align:center; color: var(--text-muted);">Maka angona avy ao amin'ny Turso...</p>`;
+        container.innerHTML = `<div class="loader"></div>`;
         showPage('page-events-view');
 
         try {
@@ -560,7 +866,7 @@
 
             container.innerHTML = '';
             if (rs.rows.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">Tsy mbola misy événement.</p>`;
+                container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 30px;">Tsy mbola misy événement.</p>`;
             } else {
                 rs.rows.forEach(ev => {
                     container.innerHTML += `
@@ -574,61 +880,79 @@
                 });
             }
         } catch (err) {
-            container.innerHTML = `<p style="text-align:center; color: #ef4444;">Nisy olana: ${err.message}</p>`;
+            container.innerHTML = `<p style="text-align:center; color: #ef4444;">Nisy olana tamin'ny fakana angona.</p>`;
         }
     };
 
     function openAdminUpload(category) {
         currentAdminCategory = category;
+        selectedVideoBase64 = '';
         document.getElementById('admin-video-title').innerText = category;
         document.getElementById('video-title-input').value = '';
-        document.getElementById('video-url-input').value = '';
+        document.getElementById('video-file-input').value = '';
+        document.getElementById('video-file-label').innerText = "Tsindrio eto hisafidianana vidéo ao amin'ny findainao";
+        document.getElementById('video-preview').style.display = 'none';
         showPage('page-admin-video');
     }
 
     // Mitahiry Vidéo ao amin'ny Turso
     window.saveVideoToTurso = async function() {
-        const title = document.getElementById('video-title-input').value;
-        const url = document.getElementById('video-url-input').value;
+        const title = document.getElementById('video-title-input').value.trim();
 
-        if (!title || !url) {
-            alert('Azafady fenoy ny lohateny sy ny URL an\'ny vidéo!');
+        if (!title || !selectedVideoBase64) {
+            alert('Azafady ampidiro ny lohateny ary misafidiana vidéo aloha!');
             return;
         }
+
+        const btn = document.getElementById('save-vid-btn');
+        btn.disabled = true;
+        btn.innerText = "MANDREFA AO AMIN'NY DATABASE...";
 
         try {
             await window.tursoClient.execute({
                 sql: "INSERT INTO videos (category, title, url) VALUES (?, ?, ?)",
-                args: [currentAdminCategory, title, url]
+                args: [currentAdminCategory, title, selectedVideoBase64]
             });
-            alert('Tafiditra soa aman-tsara tao amin\'ny Turso DB ny vidéo!');
+            alert('Tafiditra soa aman-tsara ny vidéo!');
             showPage('page-admin');
         } catch (err) {
             alert('Tsy tafiditra: ' + err.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "OK - ENREGISTRER";
         }
     };
 
     // Mitahiry Événement ao amin'ny Turso
     window.saveEventToTurso = async function() {
-        const desc = document.getElementById('event-desc').value;
-        const img = document.getElementById('event-img-input').value;
+        const desc = document.getElementById('event-desc').value.trim();
 
-        if (!desc || !img) {
-            alert('Azafady fenoy ny sary URL sy ny description!');
+        if (!desc || !selectedImageBase64) {
+            alert('Azafady misafidiana sary ary soraty ny description!');
             return;
         }
+
+        const btn = document.getElementById('save-ev-btn');
+        btn.disabled = true;
+        btn.innerText = "MANDREFA AO AMIN'NY DATABASE...";
 
         try {
             await window.tursoClient.execute({
                 sql: "INSERT INTO events (description, img) VALUES (?, ?)",
-                args: [desc, img]
+                args: [desc, selectedImageBase64]
             });
-            alert('Tafiditra soa aman-tsara tao amin\'ny Turso DB ny Événement!');
+            alert('Tafiditra soa aman-tsara ny Événement!');
             document.getElementById('event-desc').value = '';
-            document.getElementById('event-img-input').value = '';
+            document.getElementById('event-file-input').value = '';
+            document.getElementById('image-preview').style.display = 'none';
+            document.getElementById('event-file-label').innerText = "Tsindrio eto hisafidianana sary";
+            selectedImageBase64 = '';
             showPage('page-admin');
         } catch (err) {
             alert('Tsy tafiditra: ' + err.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "OK - ENREGISTRER";
         }
     };
 </script>
